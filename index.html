@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker Maker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Sticker Maker</h1>
+            <p>Turn images into stickers</p>
+        </header>
+
+        <main class="main-content">
+ 
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h2>Upload Image</h2>
+                    <p>Drag & drop your image here or click to select</p>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                </div>
+            </section>
+
+            <section class="editor-section" id="editorSection" style="display: none;">
+                <div class="preview-container">
+                    <h2>Preview</h2>
+                    <div class="canvas-wrapper">
+                        <canvas id="canvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="controls-container">
+                    <h2>Controls</h2>
+                    
+                    <div class="control-group">
+                        <label for="sizeSlider">Size:</label>
+                        <input type="range" id="sizeSlider" min="50" max="500" value="200">
+                        <span id="sizeValue">200px</span>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="rotateSlider">Rotation:</label>
+                        <input type="range" id="rotateSlider" min="0" max="360" value="0">
+                        <span id="rotateValue">0°</span>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="opacitySlider">Opacity:</label>
+                        <input type="range" id="opacitySlider" min="0" max="100" value="100">
+                        <span id="opacityValue">100%</span>
+                    </div>
+
+                    <div class="control-group checkbox">
+                        <input type="checkbox" id="borderToggle">
+                        <label for="borderToggle">Add Border</label>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="borderColor">Border Color:</label>
+                        <input type="color" id="borderColor" value="#000000">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="borderWidth">Border Width:</label>
+                        <input type="range" id="borderWidth" min="1" max="20" value="2">
+                        <span id="borderWidthValue">2px</span>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="resetBtn" class="btn btn-secondary">Reset</button>
+                        <button id="downloadBtn" class="btn btn-primary">Download Sticker</button>
+                    </div>
+
+                    <div class="format-selection">
+                        <label>ownload Format:</label>
+                        <div class="format-options">
+                            <label class="format-radio">
+                                <input type="radio" name="format" value="whatsapp" checked>
+                                WhatsApp (Ready to Use)
+                            </label>
+                            <label class="format-radio">
+                                <input type="radio" name="format" value="webp">
+                                WEBP (High Quality)
+                            </label>
+                            <label class="format-radio">
+                                <input type="radio" name="format" value="png">
+                                PNG (Transparent)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Sticker Maker. By Fabian</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
