@@ -1,39 +1,38 @@
-# Sticker Maker
+# Sticker
 
-Make custom stickers from your images. Upload, customize, and download.
+Turn your images into stickers
+## Features
+
+- **Drag & Drop Upload**: Easily upload your photos.
+- **Real-time Preview**: Watch your sticker update instantly.
+- **Aspect-Ratio Preserved**: Your images perfectly retain their original proportions.
+- **Custom Adjustments**: Modify size, rotation, opacity, and add customizable border frames.
+- **Export Options**: Download your stickers in multiple formats (WhatsApp WEBP, High-Quality WEBP, and PNG).
 
 ## How to use
 
-1. Open `index.html` in your browser
-2. Upload an image (drag & drop or click)
-3. Adjust size, rotation, opacity, and add borders if you want
-4. Download as PNG, WEBP, or WhatsApp sticker format
+1. Open `index.html` in your web browser.
+2. Drag & drop an image or click the upload area to select one.
+3. Adjust the size, rotation, opacity, and borders using the right panel.
+4. Select your preferred download format (WhatsApp, WEBP, or PNG).
+5. Click **Export** to save your sticker!
 
-## Features
+## How to use on WhatsApp
 
-- Drag & drop upload
-- Real-time preview
-- Adjust size, rotation, and opacity
-- Add borders with custom colors
-- Download in multiple formats
-- WhatsApp sticker support
+**WhatsApp Web (PC):**
+1. Download your sticker in the **WhatsApp** format.
+2. Open [WhatsApp Web](https://web.whatsapp.com) on your computer.
+3. Drag & drop the `.webp` sticker file directly into the chat, or click `+` -> `Sticker` and select the file.
+4. Once sent, tap the sticker on your phone and select **Add to Favorites**.
 
-## WhatsApp Stickers
+**Mobile (Android & iOS):**
+- **iOS (iPhone):** Download the sticker in **PNG** format. Open the photo in your gallery, tap & hold the subject to copy it, then paste it directly into a WhatsApp chat.
+- **Android & iOS:** Download the sticker in **WhatsApp** format. Use third-party apps like **Sticker.ly** to import the sticker directly into your WhatsApp sticker pack.
 
-Download as "WhatsApp Sticker" and add it to WhatsApp:
+## Tech Stack
 
-**Android:** Open WhatsApp → Stickers tab → "+" button → select your sticker
+- HTML5
+- CSS3 (Vanilla, Glassmorphism, CSS Variables)
+- JavaScript (ES6+, Canvas API)
 
-**iPhone:** Open the file → "Add to WhatsApp"
-
-## What's in here
-
-- `index.html` - the app
-- `style.css` - styling
-- `script.js` - functionality
-
-## Browser support
-
-Works on Chrome, Firefox, Safari, and Edge.
-
-That's it! Just open the file and start making stickers.
+Everything runs entirely in your browser with zero server dependencies!

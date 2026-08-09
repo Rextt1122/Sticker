@@ -25,7 +25,7 @@ let settings = {
   rotation: 0,
   opacity: 100,
   border: false,
-  borderColor: '#000000',
+  borderColor: '#10b981',
   borderWidth: 2,
 };
 
@@ -56,18 +56,16 @@ imageInput.addEventListener('change', (e) => {
 });
 
 function handleImageUpload(file) {
+  const uploadSection = document.querySelector('.upload-section');
   const reader = new FileReader();
   reader.onload = (e) => {
     const img = new Image();
     img.onload = () => {
       uploadedImage = img;
+      uploadSection.style.display = 'none';
       editorSection.style.display = 'grid';
       resizeCanvas();
       draw();
-
-      setTimeout(() => {
-        editorSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
     };
     img.src = e.target.result;
   };
@@ -92,13 +90,23 @@ function draw() {
   ctx.globalAlpha = settings.opacity / 100;
 
   const size = settings.size;
-  ctx.drawImage(uploadedImage, -size / 2, -size / 2, size, size);
+  const ratio = uploadedImage.width / uploadedImage.height;
+  let drawWidth = size;
+  let drawHeight = size;
+  
+  if (ratio > 1) {
+    drawHeight = size / ratio;
+  } else {
+    drawWidth = size * ratio;
+  }
+
+  ctx.drawImage(uploadedImage, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
 
   if (settings.border) {
     ctx.globalAlpha = 1;
     ctx.strokeStyle = settings.borderColor;
     ctx.lineWidth = settings.borderWidth;
-    ctx.strokeRect(-size / 2, -size / 2, size, size);
+    ctx.strokeRect(-drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
   }
 
   ctx.restore();
@@ -127,7 +135,7 @@ borderToggle.addEventListener('change', (e) => {
   draw();
 });
 
-borderColor.addEventListener('change', (e) => {
+borderColor.addEventListener('input', (e) => {
   settings.borderColor = e.target.value;
   draw();
 });
@@ -144,7 +152,7 @@ resetBtn.addEventListener('click', () => {
     rotation: 0,
     opacity: 100,
     border: false,
-    borderColor: '#000000',
+    borderColor: '#10b981',
     borderWidth: 2,
   };
 
@@ -152,7 +160,7 @@ resetBtn.addEventListener('click', () => {
   rotateSlider.value = 0;
   opacitySlider.value = 100;
   borderToggle.checked = false;
-  borderColor.value = '#000000';
+  borderColor.value = '#10b981';
   borderWidth.value = 2;
 
   sizeValue.textContent = '200px';
@@ -187,14 +195,24 @@ downloadBtn.addEventListener('click', () => {
     const scaleFactor = 512 / 500;
     const scaledSize = settings.size * scaleFactor;
     
+    const ratio = uploadedImage.width / uploadedImage.height;
+    let scaledWidth = scaledSize;
+    let scaledHeight = scaledSize;
+    
+    if (ratio > 1) {
+      scaledHeight = scaledSize / ratio;
+    } else {
+      scaledWidth = scaledSize * ratio;
+    }
+    
     waCtx.globalAlpha = settings.opacity / 100;
-    waCtx.drawImage(uploadedImage, -scaledSize / 2, -scaledSize / 2, scaledSize, scaledSize);
+    waCtx.drawImage(uploadedImage, -scaledWidth / 2, -scaledHeight / 2, scaledWidth, scaledHeight);
 
     if (settings.border) {
       waCtx.globalAlpha = 1;
       waCtx.strokeStyle = settings.borderColor;
       waCtx.lineWidth = settings.borderWidth;
-      waCtx.strokeRect(-scaledSize / 2, -scaledSize / 2, scaledSize, scaledSize);
+      waCtx.strokeRect(-scaledWidth / 2, -scaledHeight / 2, scaledWidth, scaledHeight);
     }
 
     waCtx.restore();

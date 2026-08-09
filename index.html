@@ -4,137 +4,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sticker Maker</title>
+    <title>Sticker</title>
     <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Turn your images into beautiful stickers easily.">
 </head>
 
 <body>
     <div class="container">
         <header class="header">
-            <h1>Sticker Maker</h1>
-            <p>Turn images into stickers</p>
+            <h1>Sticker</h1>
+            <p>Turn your images into stickers instantly</p>
         </header>
 
         <main class="main-content">
-
             <section class="upload-section">
-                <div class="upload-area" id="uploadArea">
-                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="upload-area glass-card" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                         <polyline points="17 8 12 3 7 8"></polyline>
                         <line x1="12" y1="3" x2="12" y2="15"></line>
                     </svg>
-                    <h2>Upload Image</h2>
-                    <p>Drag & drop your image here or click to select</p>
+                    <h2>Upload an Image</h2>
+                    <p>Drag & drop your image here or click to browse</p>
                     <input type="file" id="imageInput" accept="image/*" style="display: none;">
                 </div>
             </section>
 
             <section class="editor-section" id="editorSection" style="display: none;">
                 <div class="preview-container">
-                    <h2>Preview</h2>
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                        </svg>
+                        Preview
+                    </h2>
                     <div class="canvas-wrapper">
                         <canvas id="canvas"></canvas>
+                    </div>
+
+                    <div class="format-selection">
+                        <label>Download Format</label>
+                        <div class="format-options">
+                            <label class="format-radio">
+                                <input type="radio" name="format" value="whatsapp" checked>
+                                WhatsApp
+                            </label>
+                            <label class="format-radio">
+                                <input type="radio" name="format" value="webp">
+                                WEBP
+                            </label>
+                            <label class="format-radio">
+                                <input type="radio" name="format" value="png">
+                                PNG
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="document.getElementById('imageInput').click()"
+                            title="Upload New Image">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            New
+                        </button>
+                        <button id="resetBtn" class="btn btn-secondary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                                <path d="M3 3v5h5" />
+                            </svg>
+                            Reset
+                        </button>
+                        <button id="downloadBtn" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Export
+                        </button>
                     </div>
                 </div>
 
                 <div class="controls-container">
-                    <h2>Controls</h2>
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                            </path>
+                        </svg>
+                        Adjustments
+                    </h2>
 
                     <div class="control-group">
-                        <label for="sizeSlider">Size:</label>
+                        <label for="sizeSlider">Size <span id="sizeValue">200px</span></label>
                         <input type="range" id="sizeSlider" min="50" max="500" value="200">
-                        <span id="sizeValue">200px</span>
                     </div>
 
                     <div class="control-group">
-                        <label for="rotateSlider">Rotation:</label>
+                        <label for="rotateSlider">Rotation <span id="rotateValue">0°</span></label>
                         <input type="range" id="rotateSlider" min="0" max="360" value="0">
-                        <span id="rotateValue">0°</span>
                     </div>
 
                     <div class="control-group">
-                        <label for="opacitySlider">Opacity:</label>
+                        <label for="opacitySlider">Opacity <span id="opacityValue">100%</span></label>
                         <input type="range" id="opacitySlider" min="0" max="100" value="100">
-                        <span id="opacityValue">100%</span>
                     </div>
 
                     <div class="control-group checkbox">
                         <input type="checkbox" id="borderToggle">
-                        <label for="borderToggle">Add Border</label>
+                        <label for="borderToggle">Add Border Frame</label>
                     </div>
 
                     <div class="control-group">
-                        <label for="borderColor">Border Color:</label>
-                        <input type="color" id="borderColor" value="#000000">
+                        <label for="borderColor">Border Color</label>
+                        <input type="color" id="borderColor" value="#10b981">
                     </div>
 
                     <div class="control-group">
-                        <label for="borderWidth">Border Width:</label>
+                        <label for="borderWidth">Border Width <span id="borderWidthValue">2px</span></label>
                         <input type="range" id="borderWidth" min="1" max="20" value="2">
-                        <span id="borderWidthValue">2px</span>
                     </div>
 
-                    <div class="button-group">
-                        <button id="resetBtn" class="btn btn-secondary">Reset</button>
-                        <button id="downloadBtn" class="btn btn-primary">Download Sticker</button>
-                    </div>
-
-                    <div class="format-selection">
-                        <label>Download Format:</label>
-                        <div class="format-options">
-                            <label class="format-radio">
-                                <input type="radio" name="format" value="whatsapp" checked>
-                                WhatsApp (Ready to Use)
-                            </label>
-                            <label class="format-radio">
-                                <input type="radio" name="format" value="webp">
-                                WEBP (High Quality)
-                            </label>
-                            <label class="format-radio">
-                                <input type="radio" name="format" value="png">
-                                PNG (Transparent)
-                            </label>
-                        </div>
-                    </div>
-
-                    <div id="waGuide" class="info-box">
-                        <strong>Cara Menggunakan di WhatsApp:</strong>
-                        <div class="tab-container">
+                    <details id="waGuide" class="info-box" style="margin-top: 24px;">
+                        <summary>How to use on WhatsApp</summary>
+                        <div class="tab-container" style="margin-top: 12px;">
                             <div class="tab-buttons">
                                 <button type="button" class="tab-btn active" data-tab="pc-guide">WhatsApp Web
                                     (PC)</button>
-                                <button type="button" class="tab-btn" data-tab="mobile-guide">HP (Android &
+                                <button type="button" class="tab-btn" data-tab="mobile-guide">Mobile (Android &
                                     iOS)</button>
                             </div>
                             <div id="pc-guide" class="tab-content active">
-                                <p>1. Unduh stiker dalam format <strong>WhatsApp</strong>.</p>
-                                <p>2. Buka <a href="https://web.whatsapp.com" target="_blank"
-                                        style="color: var(--primary); font-weight: bold; text-decoration: underline;">WhatsApp
-                                        Web</a> di komputer Anda.</p>
-                                <p>3. Seret (drag & drop) file stiker ke dalam chat WhatsApp, atau klik tombol
-                                    <strong>+</strong> &rarr; pilih <strong>Stiker</strong> &rarr; pilih file stiker.
+                                <p>1. Download the sticker (in <strong>WhatsApp</strong> format).</p>
+                                <p>2. Open <a href="https://web.whatsapp.com" target="_blank"
+                                        style="color: var(--primary); font-weight: bold; text-decoration: none;">WhatsApp
+                                        Web</a> on your computer.</p>
+                                <p>3. Drag & drop the sticker file into the chat, or click <strong>+</strong> &rarr;
+                                    <strong>Sticker</strong> &rarr; select the file.
                                 </p>
-                                <p>4. Setelah terkirim, select stiker di HP Anda lalu pilih <strong>Tambah ke
-                                        Favorit</strong> agar tersimpan di keyboard stiker.</p>
+                                <p>4. After sending, tap the sticker on your phone and select <strong>Add to
+                                        Favorites</strong>.
+                                </p>
                             </div>
                             <div id="mobile-guide" class="tab-content">
-                                <p><strong>iOS (iPhone):</strong> Unduh format <strong>PNG</strong>. Buka galeri foto
-                                    Anda, ketuk & tahan objek foto untuk menyalin (Copy), lalu buka WhatsApp dan tempel
-                                    (Paste) langsung ke kolom chat.</p>
-                                <p><strong>Android & iOS:</strong> Unduh format <strong>WhatsApp</strong> (WEBP).
-                                    Gunakan aplikasi gratis seperti <strong>Sticker.ly</strong> atau <strong>Personal
-                                        Stickers for WhatsApp</strong> untuk mengimpor file stiker langsung ke WhatsApp.
-                                </p>
+                                <p><strong>iOS (iPhone):</strong> Download the <strong>PNG</strong> format. Open the
+                                    photo, tap &
+                                    hold the subject to Copy, then open a WhatsApp chat and Paste.</p>
+                                <p><strong>Android & iOS:</strong> Download the <strong>WhatsApp</strong> format. Use
+                                    apps like <strong>Sticker.ly</strong> to import directly.</p>
                             </div>
                         </div>
-                    </div>
+                    </details>
                 </div>
             </section>
         </main>
 
         <footer class="footer">
-            <p>&copy; 2026 Sticker Maker. By Fabian</p>
+            <div class="footer-brand">
+                <span class="footer-logo">Sticker</span>
+                <span class="footer-desc">Maker</span>
+            </div>
+            <p class="copyright">&copy; 2026 Sticker</p>
         </footer>
     </div>
 
