@@ -224,5 +224,46 @@ downloadBtn.addEventListener('click', () => {
 });
 
 window.addEventListener('load', () => {
+  const waGuide = document.getElementById('waGuide');
+  const formatRadios = document.querySelectorAll('input[name="format"]');
 
+  function updateGuideVisibility() {
+    const selectedFormat = document.querySelector('input[name="format"]:checked').value;
+    if (selectedFormat === 'whatsapp') {
+      waGuide.style.display = 'block';
+    } else {
+      waGuide.style.display = 'none';
+    }
+  }
+
+  formatRadios.forEach(radio => {
+    radio.addEventListener('change', updateGuideVisibility);
+  });
+
+  // Run once initially
+  updateGuideVisibility();
+
+  // Tab switching logic for the guide
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const targetTab = button.getAttribute('data-tab');
+
+      // Update active button
+      tabButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+
+      // Update active content
+      tabContents.forEach(content => {
+        if (content.id === targetTab) {
+          content.classList.add('active');
+        } else {
+          content.classList.remove('active');
+        }
+      });
+    });
+  });
 });
+

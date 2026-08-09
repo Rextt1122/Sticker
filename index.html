@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sticker Maker</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="container">
         <header class="header">
@@ -14,7 +16,7 @@
         </header>
 
         <main class="main-content">
- 
+
             <section class="upload-section">
                 <div class="upload-area" id="uploadArea">
                     <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -38,7 +40,7 @@
 
                 <div class="controls-container">
                     <h2>Controls</h2>
-                    
+
                     <div class="control-group">
                         <label for="sizeSlider">Size:</label>
                         <input type="range" id="sizeSlider" min="50" max="500" value="200">
@@ -79,7 +81,7 @@
                     </div>
 
                     <div class="format-selection">
-                        <label>ownload Format:</label>
+                        <label>Download Format:</label>
                         <div class="format-options">
                             <label class="format-radio">
                                 <input type="radio" name="format" value="whatsapp" checked>
@@ -95,6 +97,38 @@
                             </label>
                         </div>
                     </div>
+
+                    <div id="waGuide" class="info-box">
+                        <strong>Cara Menggunakan di WhatsApp:</strong>
+                        <div class="tab-container">
+                            <div class="tab-buttons">
+                                <button type="button" class="tab-btn active" data-tab="pc-guide">WhatsApp Web
+                                    (PC)</button>
+                                <button type="button" class="tab-btn" data-tab="mobile-guide">HP (Android &
+                                    iOS)</button>
+                            </div>
+                            <div id="pc-guide" class="tab-content active">
+                                <p>1. Unduh stiker dalam format <strong>WhatsApp</strong>.</p>
+                                <p>2. Buka <a href="https://web.whatsapp.com" target="_blank"
+                                        style="color: var(--primary); font-weight: bold; text-decoration: underline;">WhatsApp
+                                        Web</a> di komputer Anda.</p>
+                                <p>3. Seret (drag & drop) file stiker ke dalam chat WhatsApp, atau klik tombol
+                                    <strong>+</strong> &rarr; pilih <strong>Stiker</strong> &rarr; pilih file stiker.
+                                </p>
+                                <p>4. Setelah terkirim, select stiker di HP Anda lalu pilih <strong>Tambah ke
+                                        Favorit</strong> agar tersimpan di keyboard stiker.</p>
+                            </div>
+                            <div id="mobile-guide" class="tab-content">
+                                <p><strong>iOS (iPhone):</strong> Unduh format <strong>PNG</strong>. Buka galeri foto
+                                    Anda, ketuk & tahan objek foto untuk menyalin (Copy), lalu buka WhatsApp dan tempel
+                                    (Paste) langsung ke kolom chat.</p>
+                                <p><strong>Android & iOS:</strong> Unduh format <strong>WhatsApp</strong> (WEBP).
+                                    Gunakan aplikasi gratis seperti <strong>Sticker.ly</strong> atau <strong>Personal
+                                        Stickers for WhatsApp</strong> untuk mengimpor file stiker langsung ke WhatsApp.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
         </main>
@@ -106,4 +140,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
